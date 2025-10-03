@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: dolfined-alert-manager
+  namespace: monitoring
+spec:
+  route:
+    receiver: 'slack'   
+    repeatInterval: 1m
+    routes:
+      - matchers:
+          - name: alertname
+            value: HighRequestRate_NodeJs
+        repeatInterval: 1m
+  receivers:
+    - name: 'slack'
+      slackConfigs:
+        - apiURL:
+            name: slack-secret
+            key: webhook
+          channel: "#highrequestchannel"
+          sendResolved: true
+
